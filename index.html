@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohith T — AWS & DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#050508;--surface:#0d0d14;--border:rgba(255,255,255,0.07);--text:#e8e6f0;--muted:#5a5870;--accent:#00e5ff;--accent2:#ff6b35;--accent3:#7fff6b;--glow:rgba(0,229,255,0.15);}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(0,229,255,0.4);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;}
+.orb1{width:500px;height:500px;background:rgba(0,229,255,0.06);top:-100px;right:-100px;}
+.orb2{width:400px;height:400px;background:rgba(123,97,255,0.06);bottom:100px;left:-100px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,5,8,0.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;background:linear-gradient(135deg,var(--accent),#7b61ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.status{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent3);}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(127,255,107,0.4);}50%{box-shadow:0 0 0 6px rgba(127,255,107,0);}}
+.hero-wrap{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:8rem 3rem 6rem;}
+.hero-tag{font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px;}
+.hero-tag::before{content:'';display:inline-block;width:30px;height:1px;background:var(--accent);}
+h1.hero-name{font-family:'Syne',sans-serif;font-size:clamp(3.5rem,9vw,8rem);font-weight:800;line-height:0.95;letter-spacing:-0.04em;margin-bottom:0.3rem;}
+.name-main{display:block;color:#fff;}
+.name-accent{display:block;background:linear-gradient(135deg,#fff 30%,var(--accent) 70%,#7b61ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-role{font-family:'Syne',sans-serif;font-size:clamp(1rem,3vw,2rem);font-weight:500;color:var(--muted);margin-bottom:2rem;}
+.hero-desc{max-width:560px;color:rgba(232,230,240,0.6);font-size:1.05rem;line-height:1.75;margin-bottom:3rem;font-weight:300;}
+.hl{color:var(--accent3);font-weight:500;}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:4px;background:var(--accent);color:#000;font-family:'DM Mono',monospace;font-size:0.82rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;box-shadow:0 0 30px rgba(0,229,255,0.3);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,229,255,0.5);}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:4px;border:1px solid var(--border);color:var(--text);font-family:'DM Mono',monospace;font-size:0.82rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;background:transparent;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+section{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:5rem 3rem;}
+.section-label{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:10px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:3rem;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border);}
+.skill-card{background:var(--surface);padding:2rem;transition:all 0.3s;position:relative;overflow:hidden;}
+.skill-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--glow),transparent);opacity:0;transition:opacity 0.3s;}
+.skill-card:hover::before{opacity:1;}
+.skill-card:hover{background:#0f0f1a;}
+.skill-category{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;}
+.skill-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.8rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-family:'DM Mono',monospace;font-size:0.7rem;padding:4px 10px;border-radius:2px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--muted);transition:all 0.2s;}
+.tag:hover{border-color:var(--accent);color:var(--accent);}
+.exp-item{display:grid;grid-template-columns:1fr 3fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--border);}
+.exp-item:first-child{border-top:1px solid var(--border);}
+.exp-date{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.5rem;}
+.exp-company{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--muted);}
+.exp-role{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:1.2rem;}
+.exp-points{list-style:none;display:flex;flex-direction:column;gap:0.7rem;}
+.exp-points li{font-size:0.92rem;color:rgba(232,230,240,0.65);padding-left:1.5rem;position:relative;line-height:1.6;}
+.exp-points li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:0.75rem;}
+.highlight{color:var(--accent3);font-weight:500;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1px;background:var(--border);}
+.project-card{background:var(--surface);padding:2.5rem;transition:all 0.3s;}
+.project-card:hover{background:#0f0f1a;}
+.project-num{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:1.5rem;}
+.project-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:1rem;}
+.project-desc{font-size:0.88rem;color:rgba(232,230,240,0.55);line-height:1.7;margin-bottom:1.5rem;}
+.project-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem;}
+.stack-tag{font-family:'DM Mono',monospace;font-size:0.65rem;padding:3px 8px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);color:var(--accent);border-radius:2px;}
+.project-highlights{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+.project-highlights li{font-size:0.82rem;color:rgba(232,230,240,0.5);padding-left:1rem;position:relative;}
+.project-highlights li::before{content:'·';position:absolute;left:0;color:var(--accent2);}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border);}
+.cert-card{background:var(--surface);padding:2rem;display:flex;align-items:flex-start;gap:1.2rem;transition:all 0.3s;}
+.cert-card:hover{background:#0f0f1a;}
+.cert-icon{font-size:2rem;flex-shrink:0;}
+.cert-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.3rem;}
+.cert-issuer{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--accent);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.contact-headline{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:800;letter-spacing:-0.04em;line-height:1;}
+.contact-links{display:flex;flex-direction:column;gap:1rem;}
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;border:1px solid var(--border);border-radius:4px;text-decoration:none;color:var(--text);background:var(--surface);transition:all 0.2s;}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(4px);}
+.contact-link-icon{font-size:1.1rem;width:24px;text-align:center;}
+.contact-link-label{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);display:block;margin-bottom:2px;letter-spacing:0.1em;text-transform:uppercase;}
+footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:2rem 3rem;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.footer-note{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{opacity:0;animation:fadeUp 0.8s ease forwards;}
+.d1{animation-delay:0.1s;}.d2{animation-delay:0.25s;}.d3{animation-delay:0.4s;}.d4{animation-delay:0.55s;}.d5{animation-delay:0.7s;}
+@media(max-width:768px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.hero-wrap,section{padding-left:1.5rem;padding-right:1.5rem;}.exp-item,.contact-inner{grid-template-columns:1fr;}footer{flex-direction:column;gap:1rem;text-align:center;}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<nav>
+  <div class="nav-logo">RT.</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="status"><span class="status-dot"></span> Open to Opportunities</div>
+</nav>
+<div class="hero-wrap">
+  <div class="hero-tag fade-up d1">AWS &amp; DevOps Engineer · Chennai, India</div>
+  <h1 class="hero-name fade-up d2"><span class="name-main">Rohith</span><span class="name-accent">T.</span></h1>
+  <div class="hero-role fade-up d3">Cloud Infrastructure · CI/CD · Containers · FinOps</div>
+  <p class="hero-desc fade-up d4">AWS / DevOps Engineer with hands-on experience designing scalable cloud architectures, automating CI/CD pipelines, and cutting infrastructure costs by <span class="hl">40–50%</span>. MCA graduate from Guru Nanak College, Chennai.</p>
+  <div class="hero-ctas fade-up d5">
+    <a href="#contact" class="btn-primary">↗ Get in Touch</a>
+    <a href="#projects" class="btn-secondary">View Projects</a>
+  </div>
+</div>
+<section id="skills">
+  <div class="section-label">01 — Technical Skills</div>
+  <h2 class="section-title">What I Work With</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-category">Cloud</div><div class="skill-name">AWS Infrastructure</div><div class="skill-tags"><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span><span class="tag">CloudFront</span><span class="tag">ACM</span><span class="tag">RDS</span><span class="tag">IAM</span><span class="tag">CloudWatch</span></div></div>
+    <div class="skill-card"><div class="skill-category">DevOps</div><div class="skill-name">CI/CD &amp; Automation</div><div class="skill-tags"><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Nginx</span></div></div>
+    <div class="skill-card"><div class="skill-category">Infrastructure as Code</div><div class="skill-name">IaC &amp; Config Mgmt</div><div class="skill-tags"><span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">Bash Scripting</span><span class="tag">Linux Admin</span></div></div>
+    <div class="skill-card"><div class="skill-category">Languages</div><div class="skill-name">Programming &amp; Scripting</div><div class="skill-tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">Bash</span><span class="tag">Git</span></div></div>
+    <div class="skill-card"><div class="skill-category">Monitoring</div><div class="skill-name">Observability</div><div class="skill-tags"><span class="tag">CloudWatch Metrics</span><span class="tag">CloudWatch Logs</span><span class="tag">Alerts &amp; Dashboards</span></div></div>
+    <div class="skill-card"><div class="skill-category">Multi-Cloud</div><div class="skill-name">Azure — AZ-900 Certified</div><div class="skill-tags"><span class="tag">Azure Fundamentals</span><span class="tag">AZ-900</span></div></div>
+  </div>
+</section>
+<section id="experience">
+  <div class="section-label">02 — Experience</div>
+  <h2 class="section-title">Where I've Worked</h2>
+  <div class="exp-item">
+    <div><div class="exp-date">Sep 2025 — Present</div><div class="exp-company">Selorg Tech Pvt. Ltd.</div></div>
+    <div>
+      <div class="exp-role">AWS Executive / Cloud Operations Engineer</div>
+      <ul class="exp-points">
+        <li>Reduced AWS monthly infrastructure cost by <span class="highlight">40–50%</span> by migrating static workloads from EC2 to Amazon S3 + CloudFront CDN</li>
+        <li>Implemented <span class="highlight">HTTPS end-to-end</span> using AWS Certificate Manager (ACM) and CloudFront distributions</li>
+        <li>Configured comprehensive monitoring using <span class="highlight">Amazon CloudWatch</span> metrics, logs, and alarm pipelines</li>
+        <li>Optimized resource utilization through right-sizing and detailed billing analysis</li>
+        <li>Improved global application performance through CDN edge caching strategies</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="projects">
+  <div class="section-label">03 — Projects</div>
+  <h2 class="section-title">Things I've Built</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">Project 01</div>
+      <div class="project-title">Selorg Dashboard</div>
+      <div class="project-desc">Production-ready containerized dashboard with microservices architecture, automated CI/CD, real-time WebSocket communication and Redis caching — deployed on AWS EC2.</div>
+      <div class="project-stack"><span class="stack-tag">AWS EC2</span><span class="stack-tag">Docker</span><span class="stack-tag">Nginx</span><span class="stack-tag">GitHub Actions</span><span class="stack-tag">Node.js</span><span class="stack-tag">React/Vite</span><span class="stack-tag">Redis</span><span class="stack-tag">WebSockets</span><span class="stack-tag">SSL/Certbot</span></div>
+      <ul class="project-highlights">
+        <li>Containerized microservices: frontend, backend API, WebSocket server, Redis</li>
+        <li>Docker bridge network for secure internal service communication</li>
+        <li>Nginx reverse proxy with domain-based routing for dashboard &amp; API subdomains</li>
+        <li>HTTPS with Let's Encrypt + automated certificate renewal</li>
+        <li>CI/CD with GitHub Actions + automated rollback on failed health checks</li>
+      </ul>
+    </div>
+    <div class="project-card">
+      <div class="project-num">Project 02</div>
+      <div class="project-title">Knowledge Acquisition Portal</div>
+      <div class="project-desc">DevOps automation project — containerized Flask app deployed on a secure AWS VPC with full CI/CD pipeline and least-privilege IAM security controls.</div>
+      <div class="project-stack"><span class="stack-tag">AWS VPC</span><span class="stack-tag">EC2</span><span class="stack-tag">Docker</span><span class="stack-tag">Flask</span><span class="stack-tag">Jenkins</span><span class="stack-tag">GitHub Webhooks</span><span class="stack-tag">IAM</span><span class="stack-tag">Security Groups</span></div>
+      <ul class="project-highlights">
+        <li>Reduced environment setup time by ~70% via containerization</li>
+        <li>Automated CI/CD with Jenkins + GitHub webhooks</li>
+        <li>Secure VPC with public/private subnet isolation</li>
+        <li>IAM least-privilege policies and security group hardening</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="certifications" style="padding-top:0;">
+  <div class="section-label">04 — Certifications &amp; Education</div>
+  <h2 class="section-title">Credentials</h2>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-icon">☁️</div><div><div class="cert-name">Microsoft Azure Fundamentals</div><div class="cert-issuer">AZ-900 · Microsoft · 2024</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📊</div><div><div class="cert-name">Data Science for Beginners</div><div class="cert-issuer">NASSCOM Future Skills Prime · 2024</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🎓</div><div><div class="cert-name">Master of Computer Applications</div><div class="cert-issuer">Guru Nanak College, Chennai · 2022–2024</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🎓</div><div><div class="cert-name">BSc Computer Science</div><div class="cert-issuer">Guru Nanak College, Chennai · 2019–2022</div></div></div>
+  </div>
+</section>
+<section id="contact">
+  <div class="section-label">05 — Contact</div>
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-headline">Let's build something<br><span style="color:var(--accent);">great.</span></h2>
+      <p style="color:var(--muted);margin-top:1.5rem;font-size:0.92rem;line-height:1.7;">Open to full-time AWS/DevOps roles, freelance infrastructure work, and interesting cloud challenges.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:trohith768@gmail.com" class="contact-link"><span class="contact-link-icon">✉</span><div><span class="contact-link-label">Email</span><span>trohith768@gmail.com</span></div></a>
+      <a href="tel:9884695674" class="contact-link"><span class="contact-link-icon">☎</span><div><span class="contact-link-label">Phone</span><span>+91 98846 95674</span></div></a>
+      <a href="https://www.linkedin.com/in/rohith-t-software-developer/" target="_blank" class="contact-link"><span class="contact-link-icon">in</span><div><span class="contact-link-label">LinkedIn</span><span>rohith-t-software-developer</span></div></a>
+      <a href="https://github.com/rohith2OO2" target="_blank" class="contact-link"><span class="contact-link-icon">⌥</span><div><span class="contact-link-label">GitHub</span><span>rohith2OO2</span></div></a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-note">© 2026 Rohith T — Deployed on AWS EC2 · ap-south-1</div>
+  <div class="footer-note">Chennai, India</div>
+</footer>
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx-4+'px';cursor.style.top=my-4+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx-16+'px';ring.style.top=ry-16+'px';requestAnimationFrame(animRing);}animRing();
+document.querySelectorAll('a').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2)';ring.style.borderColor='rgba(0,229,255,0.7)';});el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.borderColor='rgba(0,229,255,0.4)';});});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}},{threshold:0.1}));
+document.querySelectorAll('.skill-card,.exp-item,.project-card,.cert-card').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity 0.6s ease,transform 0.6s ease';obs.observe(el);});
+document.addEventListener('mousemove',e=>{const x=(e.clientX/window.innerWidth-0.5)*20,y=(e.clientY/window.innerHeight-0.5)*20;document.querySelector('.orb1').style.transform='translate('+x*0.5+'px,'+y*0.5+'px)';document.querySelector('.orb2').style.transform='translate('+(-x*0.3)+'px,'+(-y*0.3)+'px)';});
+</script>
+</body>
+</html>
